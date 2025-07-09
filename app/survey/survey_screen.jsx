@@ -354,7 +354,7 @@ const styles = StyleSheet.create({
     textAlign: 'center',
   },
   proceedButton: {
-    backgroundColor: '#1E1347',
+    backgroundColor: '#282458',
     paddingVertical: 14,
     paddingHorizontal: 48,
     borderRadius: 24,
