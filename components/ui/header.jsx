@@ -1,8 +1,10 @@
 
 
 import Feather from '@expo/vector-icons/Feather';
+import { useRouter } from 'expo-router';
 import React from 'react';
-import { Image, Platform, StatusBar, StyleSheet, useWindowDimensions, View } from 'react-native';
+import { Image, Platform, StatusBar, StyleSheet, TouchableOpacity, useWindowDimensions, View } from 'react-native';
+
 
 
 export default function Header({ title = 'BansAI', right = null, left = null, backgroundColor = '#fff', textColor = '#222' }) {
@@ -12,6 +14,7 @@ export default function Header({ title = 'BansAI', right = null, left = null, ba
     android: StatusBar.currentHeight || 24,
     default: 0,
   });
+  const router = useRouter();
 
   return (
     <View style={styles.safe}>
@@ -24,11 +27,13 @@ export default function Header({ title = 'BansAI', right = null, left = null, ba
         },
       ]}> 
         <View style={styles.side}><Feather name="menu" size={24} color="black" /></View>
-        <Image
+        <TouchableOpacity onPress={() => router.push('/survey/survey_screen')}>
+          <Image
             source={require('@/assets/images/BansAI Logo.png')}
             style={{ width: 85, height: 60 }}
             resizeMode='contain'
-        />
+          />
+        </TouchableOpacity>
         <View style={styles.side}>{right}</View>
       </View>
     </View>
