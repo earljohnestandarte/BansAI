@@ -5,7 +5,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import Header from '@/components/ui/header';
 import Svg, { Circle } from 'react-native-svg';
 import { List } from 'react-native-paper';
-import { coding_lessons, digital_literacy_lessons } from '@/data/lessons'; // Adjust the import path as necessary
+import { coding_lessons, digital_literacy_lessons } from '@/app/data/lessons'
 
 export default function FunScreen() {
   const [activeTab, setActiveTab] = useState('Coding');
