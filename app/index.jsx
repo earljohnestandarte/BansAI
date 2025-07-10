@@ -15,8 +15,8 @@ const Landing = () => {
     }).start();
 
     const timeout = setTimeout(() => {
-      router.replace('/survey/survey_screen'); // or use 'push' if you want to go back later
-    }, 2000); // 2 seconds
+      router.replace('/survey/survey_screen'); 
+    }, 2000);
 
     return () => clearTimeout(timeout);
   }, []);
@@ -25,12 +25,7 @@ const Landing = () => {
     <SafeAreaView style={styles.container}>
       <Animated.View style={{ opacity: fadeAnim, alignItems: 'center' }}>
         <Image
-          source={require('../assets/images/BansAI Bot.png')}
-          style={styles.image}
-          resizeMode="contain"
-        />
-        <Image
-          source={require('../assets/images/BansAI Logo.png')}
+          source={require('../assets/images/BansAI Bot Circle.png')}
           style={styles.image}
           resizeMode="contain"
         />

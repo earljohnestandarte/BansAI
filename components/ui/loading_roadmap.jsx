@@ -47,7 +47,7 @@ const LoadingRoadmap = ({ onGetStarted }) => {
     const finalTimeout = setTimeout(() => {
       clearInterval(cycleInterval);
       setShowFinal(true);
-    }, 5000);
+    }, 8000);
 
     return () => {
       clearInterval(cycleInterval);
@@ -120,7 +120,6 @@ const styles = StyleSheet.create({
     fontWeight: '300',
     color: '#F4DEDE',
     textAlign: 'center',
-    marginTop: 20,
   },
   getStartedBtnFixed: {
     position: 'absolute',
