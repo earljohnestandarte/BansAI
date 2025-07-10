@@ -74,7 +74,7 @@ const LoadingRoadmap = ({ onGetStarted }) => {
             {loadingTexts[textIndex]}
           </Animated.Text>
         ) : (
-          <Text style={styles.finalText}>🎉 Personalized Roadmap Ready!</Text>
+          <Text style={styles.finalText}>Personalized Roadmap Ready!</Text>
         )}
       </View>
 
@@ -117,8 +117,8 @@ const styles = StyleSheet.create({
   },
   finalText: {
     fontSize: 20,
-    fontWeight: 'medium',
-    color: '#fff',
+    fontWeight: '300',
+    color: '#F4DEDE',
     textAlign: 'center',
     marginTop: 20,
   },

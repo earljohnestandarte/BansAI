@@ -145,7 +145,7 @@ export default function HomeScreen() {
             <Text style={styles.greetingSub}>Let's continue your tech journey today!</Text>
           </View>
           <TouchableOpacity>
-            <Image source={require('../../assets/images/BansAI Logo.png')} style={styles.profileIcon} />
+            <Image source={require('@/assets/images/BansAI Bot.png')} style={styles.profileIcon} />
           </TouchableOpacity>
         </View>
         <RoadmapCard

@@ -10,7 +10,7 @@ import {
   StatusBar,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import LoadingRoadmap from '@/components/ui/loading_roadmap'
+import Register from '@/app/auth/register';
 import Feather from '@expo/vector-icons/Feather';
 import { Picker } from '@react-native-picker/picker';
 import { useRouter } from 'expo-router';
@@ -145,7 +145,7 @@ export default function SurveyScreen({ onComplete }) {
     };
 
     const handleRedirect = () => {
-        router.push('/home')
+        router.push('./home')
     };  
 
 
@@ -301,9 +301,7 @@ export default function SurveyScreen({ onComplete }) {
           </View>
         </SafeAreaView>
       ) : (
-        <LoadingRoadmap 
-          onGetStarted={handleRedirect}
-        />
+        <Register/>
       )}
     </>
   );
