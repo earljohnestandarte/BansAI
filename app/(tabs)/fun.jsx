@@ -120,7 +120,7 @@ export default function FunScreen() {
                     left={() => (
                       <View style={styles.progressItem}>
                         <ProgressCircle percentage={lesson.percentage || 0} />
-                        <Text style={[styles.stageTitle, { marginLeft: 12 }]}>{lesson.stage}</Text>
+                        <Text style={[styles.stageTitle, { marginLeft: 12 }] }>{lesson.stage}</Text>
                       </View>
                     )}
 
@@ -228,7 +228,7 @@ const styles = StyleSheet.create({
   roadmapStep: {
     flexDirection: 'row',
     alignItems: 'center',
-    marginBottom: 16,
+    marginBottom: 5,
   },
   avatarCircle: {
     width: 40,
@@ -254,7 +254,6 @@ const styles = StyleSheet.create({
     shadowOpacity: 0.08,
     shadowRadius: 4,
     shadowOffset: { width: 0, height: 2 },
-    marginBottom: 2,
     borderWidth: 1,
     borderColor: '#eee',
   },
@@ -302,7 +301,7 @@ const styles = StyleSheet.create({
     flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
-    padding: 18,
+    padding: 10,
   },
   accordion: {
     backgroundColor: '#fff',
@@ -326,6 +325,8 @@ const styles = StyleSheet.create({
     fontWeight: 'bold',
     color: '#333',
     marginBottom: 4,
+    flexShrink: 1,      // allow shrinking
+    flexWrap: 'wrap'
   },
   dropdownContent: {
     backgroundColor: '#fff',
