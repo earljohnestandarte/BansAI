@@ -1,12 +1,47 @@
 import React, { useState } from 'react';
-import { Image, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Image, Pressable, ScrollView, StyleSheet, Text, View, TouchableOpacity } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { coding_lessons, digital_literacy_lessons } from '@/app/data/lessons';
 import Header from '@/components/ui/header';
+import { List } from 'react-native-paper';
+import Svg, { Circle } from 'react-native-svg';
 
 export default function FunScreen() {
   const [activeTab, setActiveTab] = useState('Coding');
   const [activeSection, setActiveSection] = useState('Roadmap');
+
+  const ProgressCircle = ({ size = 32, strokeWidth = 4, percentage = 75 }) => {
+    const radius = (size - strokeWidth) / 2;
+    const circumference = 2 * Math.PI * radius;
+    const strokeDashoffset = circumference - (percentage / 100) * circumference;
+
+    return (
+      <Svg width={size} height={size}>
+        <Circle
+          stroke="#e0e0e0"
+          fill="none"
+          cx={size / 2}
+          cy={size / 2}
+          r={radius}
+          strokeWidth={strokeWidth}
+        />
+        <Circle
+          stroke="#6C63FF"
+          fill="none"
+          cx={size / 2}
+          cy={size / 2}
+          r={radius}
+          strokeWidth={strokeWidth}
+          strokeDasharray={circumference}
+          strokeDashoffset={strokeDashoffset}
+          strokeLinecap="round"
+          rotation="-90"
+          origin={`${size / 2}, ${size / 2}`}
+        />
+      </Svg>
+    );
+  };
 
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: '#fff' }}>
@@ -48,41 +83,65 @@ export default function FunScreen() {
       <ScrollView contentContainerStyle={{ flexGrow: 1 }}>
         {activeSection === 'Roadmap' ? (
           <View style={styles.roadmapContainer}>
-            {/* Roadmap Steps */}
-            <View style={styles.roadmapStep}>
-              <View style={styles.avatarCircle}>
-                <Text style={styles.avatarText}>👤</Text>
-              </View>
-              <View style={styles.roadmapCard}>
-                <Text style={styles.roadmapTitle}>Intro to Web Development</Text>
-                <Pressable style={styles.continueBtn}>
-                  <Text style={styles.continueBtnText}>Continue</Text>
-                </Pressable>
-              </View>
-            </View>
-            {/* Dotted Line */}
-            <View style={styles.dottedLine} />
-            <View style={styles.roadmapStep}>
-              <View style={styles.roadmapCard}>
-                <Text style={styles.roadmapTitle}>HTML Basics, and Advanced</Text>
-                <Pressable style={styles.viewBtn}>
-                  <Text style={styles.viewBtnText}>View</Text>
-                </Pressable>
-              </View>
-            </View>
-            <View style={styles.dottedLine} />
-            <View style={styles.roadmapStep}>
-              <View style={styles.roadmapCard}>
-                <Text style={styles.roadmapTitle}>JS Basics, Advanced</Text>
-                <Pressable style={styles.viewBtn}>
-                  <Text style={styles.viewBtnText}>View</Text>
-                </Pressable>
-              </View>
-            </View>
+            {(activeTab === 'Coding' ? coding_lessons : digital_literacy_lessons).map((lesson, index, array) => (
+              <React.Fragment key={index}>
+                <View style={styles.roadmapStep}>
+                  {index === 0 && (
+                    <View style={styles.avatarCircle}>
+                      <Text style={styles.avatarText}>👤</Text>
+                    </View>
+                  )}
+
+                  <View style={styles.roadmapCard}>
+                    <Text style={styles.roadmapTitle}>{lesson.stage}</Text>
+                    <Pressable style={index === 0 ? styles.continueBtn : styles.viewBtn}>
+                      <Text style={index === 0 ? styles.continueBtnText : styles.viewBtnText}>
+                        {index === 0 ? 'Continue' : 'View'}
+                      </Text>
+                    </Pressable>
+                  </View>
+                </View>
+
+                {index !== array.length - 1 && (
+                  <View style={styles.dottedLine} />
+                )}
+              </React.Fragment>
+            ))}
           </View>
         ) : (
           <View style={styles.progressContainer}>
-            <Text style={{ textAlign: 'center', marginTop: 32, color: '#888' }}>Progress tracking coming soon!</Text>
+            {
+              <List.Section>
+                {(activeTab==='Coding' ? coding_lessons : digital_literacy_lessons
+
+                ).map((lesson, index) => (
+                  <List.Accordion
+                    key={index}
+                    left={() => (
+                      <View style={styles.progressItem}>
+                        <ProgressCircle percentage={lesson.percentage || 0} />
+                        <Text style={[styles.stageTitle, { marginLeft: 12 }]}>{lesson.stage}</Text>
+                      </View>
+                    )}
+
+                    style={styles.dropdownTopicItem}
+                  >
+                    <View style={styles.dropdownContent}>
+                      <Text style={styles.dropdownDescription}>{lesson.description}</Text>
+                      <Text style={styles.dropdownTopicsLabel}>Topics:</Text>
+                      {lesson.topics?.map((topic, i) => (
+                        <TouchableOpacity key={i} onPress={() => console.log(`Navigating to ${topic.title}`)}>
+                          <View style={[styles.dropdownTopicItem, { borderColor: '#4C43AE'}]}>
+                            <Text key={i} style={styles.dropdownTopicItemTitle}>{topic.title}</Text>
+                          </View>
+                        
+                        </TouchableOpacity>
+                      ))}
+                    </View>
+                  </List.Accordion>
+                ))}
+              </List.Section>
+            }
           </View>
         )}
       </ScrollView>
@@ -100,7 +159,7 @@ const styles = StyleSheet.create({
   topTab: {
     flex: 1,
     alignItems: 'center',
-    paddingVertical: 8,
+    paddingVertical: 8, 
     borderBottomWidth: 2,
     borderBottomColor: 'transparent',
   },
@@ -186,6 +245,7 @@ const styles = StyleSheet.create({
   },
   roadmapCard: {
     backgroundColor: '#fff',
+    display: 'flex',
     borderRadius: 10,
     padding: 12,
     minWidth: 180,
@@ -242,6 +302,79 @@ const styles = StyleSheet.create({
     flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
-    padding: 32,
+    padding: 18,
   },
-});
+  accordion: {
+    backgroundColor: '#fff',
+    borderWidth: 1,
+    borderColor: '#eee',
+    borderRadius: 8,
+    elevation: 1,
+    padding: 12,
+    shadowColor: '#000',
+    display: 'flex',
+    flexDirection: 'row',
+    alignItems: 'center',
+
+  },
+  progressItem: {
+    flexDirection: 'row', 
+    alignItems: 'center', 
+  },
+  stageTitle: {
+    fontSize: 14,
+    fontWeight: 'bold',
+    color: '#333',
+    marginBottom: 4,
+  },
+  dropdownContent: {
+    backgroundColor: '#fff',
+    borderColor: '#eee',
+    marginBottom: 8,
+    padding: 12,
+    shadowColor: '#000',
+    borderBottomLeftRadius: 8,
+    borderBottomRightRadius: 8,
+    elevation: 1,
+  },
+
+  dropdownTitle: {
+    fontWeight: 'semibold',
+    fontSize: 16,
+    color: '#333',
+    marginBottom: 4,
+  },
+
+  dropdownTopicsLabel: {
+    fontSize: 14,
+    fontWeight: 'bold',
+    color: '#555',
+    marginBottom: 10,
+  },
+  dropdownDescription: {
+    fontSize: 14, 
+    color: '#666',
+    marginBottom: 10,
+  },
+  dropdownTopicItem: {
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+    paddingVertical: 10,
+    paddingHorizontal: 14,
+    backgroundColor: '#fff',
+    borderRadius: 20,
+    borderWidth: 1,
+    borderColor: '#e0e0e0',
+    marginBottom: 8,
+    elevation: 2, 
+    shadowColor: '#000', 
+    shadowOffset: { width: 0, height: 1 },
+    shadowOpacity: 0.1,
+    shadowRadius: 2,
+  },
+
+  dropdownTopicItemTitle: {
+    fontSize: 14,
+    color: '#4C43AE',
+  }
+  });
