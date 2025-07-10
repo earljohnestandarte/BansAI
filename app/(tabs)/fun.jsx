@@ -1,11 +1,10 @@
+import Header from '@/components/ui/header';
+import { LinearGradient } from 'expo-linear-gradient';
 import React, { useState } from 'react';
-import { Image, Pressable, ScrollView, StyleSheet, Text, View, TouchableOpacity } from 'react-native';
+import { Image, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { coding_lessons, digital_literacy_lessons } from '@/app/data/lessons';
 import Header from '@/components/ui/header';
-import { List } from 'react-native-paper';
-import Svg, { Circle } from 'react-native-svg';
 
 export default function FunScreen() {
   const [activeTab, setActiveTab] = useState('Coding');
