@@ -1,5 +1,5 @@
 import { createContext, useState, useEffect } from "react";
-import { Appearance } from "react-native";
+import { Appearance, Text } from "react-native";
 import { Colors } from '@/constants/Colors';
 
 export const ThemeContext = createContext({});
@@ -8,7 +8,7 @@ export const ThemeProvider = ({ children }) => {
   const [colorScheme, setColorScheme] = useState(Appearance.getColorScheme());
   useEffect(() => {
     const subscription = Appearance.addChangeListener(({ colorScheme }) => {
-      setColorScheme(colorScheme); 
+      setColorScheme(colorScheme);
     });
 
     return () => {
@@ -24,4 +24,3 @@ export const ThemeProvider = ({ children }) => {
     </ThemeContext.Provider>
   );
 };
-
