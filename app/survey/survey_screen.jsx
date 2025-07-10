@@ -10,8 +10,10 @@ import {
   StatusBar,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import LoadingRoadmap from '@/components/ui/loading_roadmap'
 import Feather from '@expo/vector-icons/Feather';
 import { Picker } from '@react-native-picker/picker';
+import { useRouter } from 'expo-router';
 
 const questions = [
   {
@@ -83,12 +85,14 @@ export default function SurveyScreen({ onComplete }) {
   const [step, setStep] = useState(0);
   const [answers, setAnswers] = useState([]);
   const [selectedOption, setSelectedOption] = useState('');
+  const [submitted, setSubmitted] = useState(false);
   const [otherText, setOtherText] = useState('');
   const [region, setRegion] = useState('');
   const [province, setProvince] = useState('');
   const { width } = useWindowDimensions();
   const [usedLocation, setUsedLocation] = useState(false);
 
+  const router = useRouter();
 
   const handleSelect = (option) => {
     setSelectedOption(option);
@@ -118,7 +122,7 @@ export default function SurveyScreen({ onComplete }) {
 
 
   const handleSubmit = () => {
-    console.log(answers)
+    setSubmitted(true);
   }
 
   const isContinueDisabled = () => {
@@ -140,153 +144,168 @@ export default function SurveyScreen({ onComplete }) {
         return false;
     };
 
+    const handleRedirect = () => {
+        router.push('/home')
+    };  
+
 
   const currentQuestion = questions[step];
 
   return (
-    <SafeAreaView style={styles.safe}>
-      {step > 0 && (
-        <TouchableOpacity style={styles.backButton} onPress={handleBack}>
-          <Feather name="arrow-left" size={24} color="#1E1347" />
-        </TouchableOpacity>
-      )}
+    <>
+      {!submitted ? (
+        <SafeAreaView style={styles.safe}>
+          {step > 0 && (
+            <TouchableOpacity style={styles.backButton} onPress={handleBack}>
+              <Feather name="arrow-left" size={24} color="#1E1347" />
+            </TouchableOpacity>
+          )}
 
-      <View style={[styles.progressBarContainer, { width: width * 0.5 }]}>
-        {questions.map((_, index) => (
-          <View
-            key={index}
-            style={[
-              styles.progressBarSegment,
-              index <= step ? styles.activeSegment : styles.inactiveSegment,
-            ]}
-          />
-        ))}
-      </View>
-
-      <View style={styles.content}>
-        <Text style={styles.question}>{currentQuestion.question}</Text>
-        <Text style={styles.subtext}>Tap to select</Text>
-
-        {!currentQuestion.location ? (
-          <>
-            {currentQuestion.options.map((option, idx) => (
-              <TouchableOpacity
-                key={idx}
+          <View style={[styles.progressBarContainer, { width: width * 0.9 }]}>
+            {questions.map((_, index) => (
+              <View
+                key={index}
                 style={[
-                  styles.optionCard,
-                  selectedOption === option && { backgroundColor: '#476EB7' },
+                  styles.progressBarSegment,
+                  index <= step ? styles.activeSegment : styles.inactiveSegment,
                 ]}
-                onPress={() => handleSelect(option)}
-              >
-                <Text
-                  style={[
-                    styles.optionText,
-                    selectedOption === option && { color: 'white', fontWeight: 'bold' },
-                  ]}
-                >
-                  {option}
-                </Text>
-              </TouchableOpacity>
-            ))}
-
-            {currentQuestion.input && selectedOption === 'Others' && (
-              <TextInput
-                style={styles.textInput}
-                placeholder="Others:"
-                value={otherText}
-                onChangeText={setOtherText}
               />
-            )}
+            ))}
+          </View>
 
-            <TouchableOpacity
-                style={[
+          <View style={styles.content}>
+            <Text style={styles.question}>{currentQuestion.question}</Text>
+            <Text style={styles.subtext}>Tap to select</Text>
+
+            {!currentQuestion.location ? (
+              <>
+                {currentQuestion.options.map((option, idx) => (
+                  <TouchableOpacity
+                    key={idx}
+                    style={[
+                      styles.optionCard,
+                      selectedOption === option && { backgroundColor: '#476EB7' },
+                    ]}
+                    onPress={() => handleSelect(option)}
+                  >
+                    <Text
+                      style={[
+                        styles.optionText,
+                        selectedOption === option && {
+                          color: 'white',
+                          fontWeight: 'bold',
+                        },
+                      ]}
+                    >
+                      {option}
+                    </Text>
+                  </TouchableOpacity>
+                ))}
+
+                {currentQuestion.input && selectedOption === 'Others' && (
+                  <TextInput
+                    style={styles.textInput}
+                    placeholder="Others:"
+                    value={otherText}
+                    onChangeText={setOtherText}
+                  />
+                )}
+
+                <TouchableOpacity
+                  style={[
                     styles.proceedButton,
                     isContinueDisabled() && { opacity: 0.5 },
-                ]}
-                onPress={handleNext}
-                disabled={isContinueDisabled()}
-            >
-            <Text style={styles.proceedText}>Continue</Text>
-            </TouchableOpacity>
-
-
-          </>
-        ) : (
-          <>
-            <View style={styles.pickerGroup}>
-              <Text style={styles.label}>Region:</Text>
-              <View style={styles.pickerWrapper}>
-                <Picker
-                  selectedValue={region}
-                  onValueChange={(value) => setRegion(value)}
+                  ]}
+                  onPress={handleNext}
+                  disabled={isContinueDisabled()}
                 >
-                  <Picker.Item label="Select region" value="" />
-                  <Picker.Item label="NIR" value="NIR" />
-                  <Picker.Item label="NCR" value="NCR" />
-                  <Picker.Item label="Others" value="Others" />
-                </Picker>
-              </View>
+                  <Text style={styles.proceedText}>Continue</Text>
+                </TouchableOpacity>
+              </>
+            ) : (
+              <>
+                <View style={styles.pickerGroup}>
+                  <Text style={styles.label}>Region:</Text>
+                  <View style={styles.pickerWrapper}>
+                    <Picker
+                      selectedValue={region}
+                      onValueChange={(value) => setRegion(value)}
+                    >
+                      <Picker.Item label="Select region" value="" />
+                      <Picker.Item label="NIR" value="NIR" />
+                      <Picker.Item label="NCR" value="NCR" />
+                      <Picker.Item label="Others" value="Others" />
+                    </Picker>
+                  </View>
 
-              <Text style={styles.label}>Province:</Text>
-              <View style={styles.pickerWrapper}>
-                <Picker
-                  selectedValue={province}
-                  onValueChange={(value) => setProvince(value)}
+                  <Text style={styles.label}>Province:</Text>
+                  <View style={styles.pickerWrapper}>
+                    <Picker
+                      selectedValue={province}
+                      onValueChange={(value) => setProvince(value)}
+                    >
+                      <Picker.Item label="Select province" value="" />
+                      <Picker.Item label="Negros Oriental" value="Negros Oriental" />
+                      <Picker.Item label="Negros Occidental" value="Negros Occidental" />
+                      <Picker.Item label="Others" value="Others" />
+                    </Picker>
+                  </View>
+                </View>
+
+                {(region === 'Others' || province === 'Others') && (
+                  <TextInput
+                    style={styles.textInput}
+                    placeholder="Others:"
+                    value={otherText}
+                    onChangeText={setOtherText}
+                  />
+                )}
+
+                <View style={styles.orDividerContainer}>
+                  <View style={styles.divider} />
+                  <Text style={styles.orText}>Or</Text>
+                  <View style={styles.divider} />
+                </View>
+
+                <TouchableOpacity
+                  style={[
+                    styles.curLocationButton,
+                    usedLocation && { backgroundColor: '#476EB7' },
+                  ]}
+                  onPress={() => {
+                    setUsedLocation(true);
+                  }}
                 >
-                  <Picker.Item label="Select province" value="" />
-                  <Picker.Item label="Negros Oriental" value="Negros Oriental" />
-                  <Picker.Item label="Negros Occidental" value="Negros Occidental" />
-                  <Picker.Item label="Others" value="Others" />
-                </Picker>
-              </View>
-            </View>
+                  <Text
+                    style={[
+                      styles.optionText,
+                      usedLocation && { color: 'white', fontWeight: 'bold' },
+                    ]}
+                  >
+                    Use current location
+                  </Text>
+                </TouchableOpacity>
 
-            {(region === 'Others' || province === 'Others') && (
-              <TextInput
-                style={styles.textInput}
-                placeholder="Others:"
-                value={otherText}
-                onChangeText={setOtherText}
-              />
+                <TouchableOpacity
+                  style={[
+                    styles.proceedButton,
+                    isSubmitDisabled() && { opacity: 0.5 },
+                  ]}
+                  onPress={handleSubmit}
+                  disabled={isSubmitDisabled()}
+                >
+                  <Text style={styles.proceedText}>Submit</Text>
+                </TouchableOpacity>
+              </>
             )}
-
-            <View style={styles.orDividerContainer}>
-              <View style={styles.divider} />
-              <Text style={styles.orText}>Or</Text>
-              <View style={styles.divider} />
-            </View>
-
-            <TouchableOpacity
-            style={[
-                styles.curLocationButton,
-                usedLocation && { backgroundColor: '#476EB7' }, 
-            ]}
-            onPress={() => {
-                setUsedLocation(true);
-            }}
-            >
-            <Text
-                style={[
-                styles.optionText,
-                usedLocation && { color: 'white', fontWeight: 'bold' }, 
-                ]}
-            >
-                Use current location
-            </Text>
-            </TouchableOpacity>
-
-            <TouchableOpacity
-                style={[styles.proceedButton, isSubmitDisabled() && { opacity: 0.5 }]}
-                onPress={handleSubmit}
-                disabled={isSubmitDisabled()}
-            >
-            <Text style={styles.proceedText}>Submit</Text>
-            </TouchableOpacity>
-
-          </>
-        )}
-      </View>
-    </SafeAreaView>
+          </View>
+        </SafeAreaView>
+      ) : (
+        <LoadingRoadmap 
+          onGetStarted={handleRedirect}
+        />
+      )}
+    </>
   );
 }
 
@@ -299,8 +318,7 @@ const styles = StyleSheet.create({
   progressBarContainer: {
     flexDirection: 'row',
     alignSelf: 'center',
-    marginVertical: 24,
-    marginBottom: 85,
+    marginBottom: 45,
   },
   progressBarSegment: {
     flex: 1,
@@ -369,7 +387,7 @@ const styles = StyleSheet.create({
   },
   backButton: {
     position: 'absolute',
-    top: 80,
+    top: 90,
     left: 16,
     zIndex: 10,
   },
