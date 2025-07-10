@@ -1,8 +1,8 @@
+import Header from '@/components/ui/header';
+import { LinearGradient } from 'expo-linear-gradient';
 import React, { useState } from 'react';
 import { Image, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
-import { LinearGradient } from 'expo-linear-gradient';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import Header from '@/components/ui/header';
 
 export default function FunScreen() {
   const [activeTab, setActiveTab] = useState('Coding');
