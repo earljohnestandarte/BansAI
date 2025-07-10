@@ -38,13 +38,13 @@ const Register = () => {
           <Image source={require('../../assets/images/googleFingerprint.png')} style={landingStyles.googleIcon} />
         </TouchableOpacity>
 
-        <TouchableOpacity onPress={() => router.push('/signup')}>
+        <TouchableOpacity onPress={() => router.push({ pathname: 'auth/login', params: { showSignUpCard: 'true' } })}>
           <Text style={landingStyles.emailText}>
             Sign Up with <Text style={{ color: '#2563eb' }}>Email</Text>
           </Text>
         </TouchableOpacity>
 
-        <TouchableOpacity onPress={() => router.push('/login')}>
+        <TouchableOpacity onPress={() => router.push('auth/login')}>
           <Text style={landingStyles.loginText}>
             Already have an account? <Text style={{ color: '#2563eb' }}>Login</Text>
           </Text>
