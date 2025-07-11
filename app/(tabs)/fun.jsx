@@ -35,7 +35,7 @@ export default function FunScreen() {
       </LinearGradient>
 
       {/* Section Tabs */}
-      <View style={styles.sectionTabs}>
+      <View style={styles.sectionTabs}> 
         <Pressable onPress={() => setActiveSection('Roadmap')} style={[styles.sectionTab, activeSection === 'Roadmap' && styles.activeSectionTab]}>
           <Text style={[styles.sectionTabText, activeSection === 'Roadmap' && styles.activeSectionTabText]}>Roadmap</Text>
         </Pressable>

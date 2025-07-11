@@ -19,10 +19,10 @@ export default function AssistTab1({ onComplete }: Props): JSX.Element {
   // Entrance animation when screen is focused
   useFocusEffect(
     useCallback(() => {
-      bannerRef.current?.animate('slideInRight', 3000);
-      subRef.current?.animate('slideInRight', 3000, 300);
-      imageRef.current?.animate('slideInRight', 3000, 600);
-      bottomRef.current?.animate('slideInRight', 3000, 900);
+      bannerRef.current?.animate('fadeIn', 3000);
+      subRef.current?.animate('fadeIn', 6000, 3000);
+      imageRef.current?.animate('fadeIn', 12000, 600);
+      bottomRef.current?.animate('fadeIn', 15000, 900);
     }, [])
   );
 
