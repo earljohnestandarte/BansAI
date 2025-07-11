@@ -1,16 +1,28 @@
+import { useFocusEffect } from '@react-navigation/native';
+import React, { useCallback, useState } from 'react';
 
-import React from 'react';
-import { Text, View } from 'react-native';
-import Header from '@/components/ui/header';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import Tab1 from '@/components/assistTab1';
+import Tab2 from '@/components/assistTab2';
+import Tab3 from '@/components/assistTab3';
 
-export default function AssistScreen() {
+export default function AssistScreenWrapper() {
+  const [currentTab, setCurrentTab] = useState(1);
+
+  useFocusEffect(
+    useCallback(() => {
+      setCurrentTab(1);
+    }, [])
+  );
+
+  const goToNextTab = () => {
+    setCurrentTab((prev) => prev + 1);
+  };
+
   return (
-    <SafeAreaView>
-        <Header />
-        <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }}>
-            <Text>BansAI Assists Placeholder</Text>
-        </View>
-    </SafeAreaView>
+    <>
+      {currentTab === 1 && <Tab1 onComplete={goToNextTab} />}
+      {currentTab === 2 && <Tab2 onComplete={goToNextTab} />}
+      {currentTab === 3 && <Tab3 />}
+    </>
   );
 }

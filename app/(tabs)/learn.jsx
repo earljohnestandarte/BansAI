@@ -10,7 +10,10 @@ export default function LearnScreen() {
         <Header />
         <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }}>
             <Text>Learn Screen Placeholder</Text>
+            
         </View>
+        <Text>Empty Pani</Text>
+        
     </SafeAreaView>
     
   );
