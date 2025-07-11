@@ -116,7 +116,7 @@ const styles = StyleSheet.create({
     textAlign: 'center',
   },
   finalText: {
-    fontSize: 20,
+    fontSize: 18,
     fontWeight: '300',
     color: '#F4DEDE',
     textAlign: 'center',
