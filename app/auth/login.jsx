@@ -10,7 +10,6 @@ const Login = ({ navigation }) => {
 
     const { showSignUpCard } = useLocalSearchParams();
     const [showSignUp, setShowSignUp] = useState(false);
-    const [showLoading, setShowLoading] = useState(false);
 
     const router = useRouter();
 
@@ -21,80 +20,70 @@ const Login = ({ navigation }) => {
     }, [showSignUpCard]);
 
     const handleRedirect = () => {
-        setShowLoading(true);
+        router.push('/survey/survey_screen')
     }
 
     return (
-        showLoading ? (
-            <LoadingRoadmap
-        onGetStarted={() => {
-          setShowLoading(false);
-          router.replace('/home');
-        }}
-      />
-        ) : (
-        <SafeAreaView style={styles.container}>
-            <Image
-                source={require('../../assets/images/BansAI Logo.png')}
-                style={styles.logo}
-                resizeMode="contain"
-            />
+      <SafeAreaView style={styles.container}>
+          <Image
+              source={require('../../assets/images/BansAI Logo.png')}
+              style={styles.logo}
+              resizeMode="contain"
+          />
 
-            <TextInput
-                placeholder="Username"
-                style={styles.input}
-                placeholderTextColor="#888"
-            />
-            <TextInput
-                placeholder="Password"
-                secureTextEntry
-                style={styles.input}
-                placeholderTextColor="#888"
-            />
+          <TextInput
+              placeholder="Username"
+              style={styles.input}
+              placeholderTextColor="#888"
+          />
+          <TextInput
+              placeholder="Password"
+              secureTextEntry
+              style={styles.input}
+              placeholderTextColor="#888"
+          />
 
-            <View style={styles.optionsRow}>
-                <View style={styles.checkboxRow}>
-                    <View style={styles.checkbox} />
-                    <Text style={styles.checkboxLabel}>Remember me</Text>
-                </View>
-                <TouchableOpacity>
-                    <Text style={styles.forgotText}>Forgot password?</Text>
-                </TouchableOpacity>
-            </View>
+          <View style={styles.optionsRow}>
+              <View style={styles.checkboxRow}>
+                  <View style={styles.checkbox} />
+                  <Text style={styles.checkboxLabel}>Remember me</Text>
+              </View>
+              <TouchableOpacity>
+                  <Text style={styles.forgotText}>Forgot password?</Text>
+              </TouchableOpacity>
+          </View>
 
-            <TouchableOpacity style={styles.loginButton} onPress={() => {router.push('../home')}}>
-                <Text style={styles.loginText}>Login</Text>
-            </TouchableOpacity>
+          <TouchableOpacity style={styles.loginButton} onPress={() => {router.push('../home')}}>
+              <Text style={styles.loginText}>Login</Text>
+          </TouchableOpacity>
 
-            <Text style={styles.orText}>or</Text>
+          <Text style={styles.orText}>or</Text>
 
-            <TouchableOpacity style={styles.socialButton}>
-                <FontAwesome name="google" size={20} color="white" style={styles.icon} />
-                <Text style={styles.socialText}>Continue with Google</Text>
-            </TouchableOpacity>
+          <TouchableOpacity style={styles.socialButton}>
+              <FontAwesome name="google" size={20} color="white" style={styles.icon} />
+              <Text style={styles.socialText}>Continue with Google</Text>
+          </TouchableOpacity>
 
-            <TouchableOpacity style={styles.socialButton}>
-                <FontAwesome name="facebook" size={20} color="white" style={styles.icon} />
-                <Text style={styles.socialText}>Continue with Facebook</Text>
-            </TouchableOpacity>
+          <TouchableOpacity style={styles.socialButton}>
+              <FontAwesome name="facebook" size={20} color="white" style={styles.icon} />
+              <Text style={styles.socialText}>Continue with Facebook</Text>
+          </TouchableOpacity>
 
-            <View style={styles.footer}>
-            <Text style={styles.footerText}>Don't have an account? </Text>
-            <TouchableOpacity onPress={() => setShowSignUp(true)}>
-                <Text style={{ color: '#2563eb' }}>Sign up</Text>
-            </TouchableOpacity>
-            </View>
+          <View style={styles.footer}>
+          <Text style={styles.footerText}>Don't have an account? </Text>
+          <TouchableOpacity onPress={() => setShowSignUp(true)}>
+              <Text style={{ color: '#2563eb' }}>Sign up</Text>
+          </TouchableOpacity>
+          </View>
 
-            <SignUpCard 
-                visible={showSignUp} 
-                onClose={() => setShowSignUp(false)} 
-                handlePress={handleRedirect}
-            />
+          <SignUpCard 
+              visible={showSignUp} 
+              onClose={() => setShowSignUp(false)} 
+              handlePress={handleRedirect}
+          />
 
-        </SafeAreaView>
+      </SafeAreaView>
         )
-        
-    );
 };
 
 export default Login;

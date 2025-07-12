@@ -5,53 +5,43 @@ import LoadingRoadmap from '@/components/ui/loading_roadmap';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 const Register = () => {
-  const [showLoading, setShowLoading] = useState(false);
   const router = useRouter();
 
   const handleSignInWithGoogle = () => {
-    setShowLoading(true);
+    router.push('/home')
   };
 
   return (
-    showLoading ? (
-      <LoadingRoadmap
-        onGetStarted={() => {
-          setShowLoading(false);
-          router.replace('/home');
-        }}
-      />
-    ) : (
-      <SafeAreaView style={landingStyles.container}>
-        <TouchableOpacity style={landingStyles.skip} onPress={() => router.push('/home')} />
+    <SafeAreaView style={landingStyles.container}>
+      <TouchableOpacity style={landingStyles.skip} onPress={() => router.push('/home')} />
 
-        <View style={landingStyles.header}>
-          <Image source={require('../../assets/images/BansAI Logo.png')} style={landingStyles.logo} />
-          <Text style={landingStyles.tagline}>Learn the Filipino way!</Text>
-        </View>
+      <View style={landingStyles.header}>
+        <Image source={require('../../assets/images/BansAI Logo.png')} style={landingStyles.logo} />
+        <Text style={landingStyles.tagline}>Learn the Filipino way!</Text>
+      </View>
 
-        <Text style={landingStyles.secureText}>Secure your progress by signing in</Text>
-        <Image source={require('../../assets/images/landingpage_image.png')} style={landingStyles.illustration} />
+      <Text style={landingStyles.secureText}>Secure your progress by signing in</Text>
+      <Image source={require('../../assets/images/landingpage_image.png')} style={landingStyles.illustration} />
 
-        <Text style={landingStyles.signInText}>One Tap Sign In</Text>
+      <Text style={landingStyles.signInText}>One Tap Sign In</Text>
 
-        <TouchableOpacity style={landingStyles.googleButton} onPress={handleSignInWithGoogle}>
-          <Image source={require('../../assets/images/googleFingerprint.png')} style={landingStyles.googleIcon} />
-        </TouchableOpacity>
+      <TouchableOpacity style={landingStyles.googleButton} onPress={handleSignInWithGoogle}>
+        <Image source={require('../../assets/images/googleFingerprint.png')} style={landingStyles.googleIcon} />
+      </TouchableOpacity>
 
-        <TouchableOpacity onPress={() => router.push({ pathname: 'auth/login', params: { showSignUpCard: 'true' } })}>
-          <Text style={landingStyles.emailText}>
-            Sign Up with <Text style={{ color: '#2563eb' }}>Email</Text>
-          </Text>
-        </TouchableOpacity>
+      <TouchableOpacity onPress={() => router.push({ pathname: 'auth/login', params: { showSignUpCard: 'true' } })}>
+        <Text style={landingStyles.emailText}>
+          Sign Up with <Text style={{ color: '#2563eb' }}>Email</Text>
+        </Text>
+      </TouchableOpacity>
 
-        <TouchableOpacity onPress={() => router.push('auth/login')}>
-          <Text style={landingStyles.loginText}>
-            Already have an account? <Text style={{ color: '#2563eb' }}>Login</Text>
-          </Text>
-        </TouchableOpacity>
-      </SafeAreaView>
-    )
-  );
+      <TouchableOpacity onPress={() => router.push('auth/login')}>
+        <Text style={landingStyles.loginText}>
+          Already have an account? <Text style={{ color: '#2563eb' }}>Login</Text>
+        </Text>
+      </TouchableOpacity>
+    </SafeAreaView>
+  )
 };
 
 export default Register;

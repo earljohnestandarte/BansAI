@@ -1,11 +1,17 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Animated, StyleSheet, Image } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
+import WelcomeScreen from '@/components/ui/welcome_screen';
 
 const Landing = () => {
   const router = useRouter();
   const fadeAnim = useRef(new Animated.Value(0)).current;
+  const [showWelcome, setShowWelcome] = useState(false);
+
+  const handleStart = () => {
+    router.push('/auth/register')
+  }
 
   useEffect(() => {
     Animated.timing(fadeAnim, {
@@ -15,23 +21,34 @@ const Landing = () => {
     }).start();
 
     const timeout = setTimeout(() => {
-      router.replace('/survey/survey_screen'); 
+       setShowWelcome(true);
     }, 2000);
 
     return () => clearTimeout(timeout);
   }, []);
 
   return (
-    <SafeAreaView style={styles.container}>
-      <Animated.View style={{ opacity: fadeAnim, alignItems: 'center' }}>
+  <SafeAreaView style={{ flex: 1 }}>
+    {!showWelcome ? (
+      <Animated.View style={{ opacity: fadeAnim, alignItems: 'center', flex: 1, justifyContent: 'center' }}>
         <Image
           source={require('../assets/images/BansAI Bot Circle.png')}
           style={styles.image}
           resizeMode="contain"
         />
+        <Image 
+          source={require('../assets/images/BansAI Logo.png')}
+          style={styles.image}
+          resizeMode="contain"
+        />
       </Animated.View>
-    </SafeAreaView>
-  );
+    ) : (
+      <WelcomeScreen 
+        onPress={handleStart}
+      />
+    )}
+  </SafeAreaView>
+);
 };
 
 export default Landing;
