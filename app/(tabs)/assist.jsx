@@ -204,10 +204,18 @@ export default function AssistScreen() {
                 </Text>
 
                 <View style={styles.tagsContainer}>
-                  <Tag label="💭 Importance of Digital Literacy" color="#5A67D8" />
-                  <Tag label="❓ What is HTTP Request" color="#F56565" />
-                  <Tag label="💡 Importance of Coding" color="#ED64A6" />
-                  <Tag label="📚 Tips for fast learning" color="#ECC94B" />
+                  <TouchableOpacity onPress={() => setInput("💭 Importance of Digital Literacy")}> 
+                    <Tag label="💭 Importance of Digital Literacy" color="#5A67D8" />
+                  </TouchableOpacity>
+                  <TouchableOpacity onPress={() => setInput("❓ What is HTTP Request")}>
+                    <Tag label="❓ What is HTTP Request" color="#F56565" />
+                  </TouchableOpacity>
+                  <TouchableOpacity onPress={() => setInput("💡 Importance of Coding")}>
+                    <Tag label="💡 Importance of Coding" color="#ED64A6" />
+                  </TouchableOpacity>
+                  <TouchableOpacity>
+                    <Tag onPress={() => setInput("📚 Tips for fast learning")} label="📚 Tips for fast learning" color="#ECC94B" />
+                  </TouchableOpacity>
                 </View>
               </>
             ) : (
