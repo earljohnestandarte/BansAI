@@ -1,4 +1,59 @@
-export const coding_lessons = [
+// This script will add a 'stages' array to every topic in both coding_lessons and digital_literacy_lessons.
+// For each topic:
+// - lecture: uses topic.description and a placeholder trivia
+// - quiz: placeholder question about the topic
+// - recap: uses topic.description as summary
+// - game: uses first mini-game/info resource if available, else placeholder
+
+function addStagesToTopics(lessons) {
+  return lessons.map(lesson => ({
+    ...lesson,
+    topics: lesson.topics.map(topic => {
+      // If already has stages, skip
+      if (topic.stages) return topic;
+      // Find first mini-game or info resource
+      let gameResource = topic.resources?.find(r => r.type === 'mini-game' || r.type === 'info');
+      return {
+        ...topic,
+        stages: [
+          {
+            type: 'lecture',
+            content: {
+              text: topic.description || 'Learn about this topic.',
+              trivia: `Did you know? ${topic.title} is important for this lesson!`
+            }
+          },
+          {
+            type: 'quiz',
+            content: {
+              questions: [
+                {
+                  question: `What is the main idea of ${topic.title}?`,
+                  options: ['It is important', 'It is not important', 'It is unrelated'],
+                  answer: 'It is important'
+                }
+              ]
+            }
+          },
+          {
+            type: 'recap',
+            content: {
+              summary: topic.description || 'This topic is essential.'
+            }
+          },
+          {
+            type: 'game',
+            content: gameResource
+              ? { gameType: gameResource.type, file: gameResource.file || gameResource.url || 'N/A' }
+              : { gameType: 'mini-game', file: 'N/A' }
+          }
+        ]
+      };
+    })
+  }));
+}
+
+export const coding_lessons = addStagesToTopics([
     {
         stage: 'Introduction to Web Development',
         description: 'Learn the fundamentals, logic, and structure of web development.',
@@ -152,9 +207,9 @@ export const coding_lessons = [
             },
         ]
     }
-]
+])
 
-export const digital_literacy_lessons = [
+export const digital_literacy_lessons = addStagesToTopics([
     {
         stage: 'Digital Foundations',
         description: 'Learn the basics of digital literacy, including online safety and digital communication.',
@@ -271,4 +326,4 @@ export const digital_literacy_lessons = [
             }
         ]
     }
-]
+])
