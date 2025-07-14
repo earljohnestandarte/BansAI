@@ -16,29 +16,78 @@ import { MaterialIcons } from '@expo/vector-icons';
 import Header from '@/components/ui/header';
 import LocalizeCard from '@/components/ui/localize_card';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import Markdown from 'react-native-markdown-display';
+import { sendMessageToGPT } from '@/app/api/gpt'
 
 export default function AssistScreen() {
-  const [input, setInput] = useState('');
-  const [messages, setMessages] = useState([]);
+    const [input, setInput] = useState('');
+    const [messages, setMessages] = useState([]);
 
 
-  const handleLocalize = () => {
+    const handleLocalize = async () => {
     if (!input.trim()) return;
 
-    const newCard = {
-      id: Date.now(),
-      type: 'localize',
-      original: input,
-      response: 'This is a temporary AI response placeholder.',
+    const systemMessage = {
+      role: 'system',
+      content: `
+    You are BansAI, an AI that helps Filipino youth understand digital and coding concepts using culturally familiar examples.
+
+    Your task is to return only a short localized analogy (no need to translate, just use english) using examples from Cebu City — or relatable everyday Cebuano life — in 1–2 sentences.
+
+    Do NOT redefine or translate the original content. Just output a culturally relevant real-life example. Return ONLY this in JSON:
+    { "local_example": "..." }
+      `.trim(),
     };
 
-    LayoutAnimation.configureNext(LayoutAnimation.Presets.easeInEaseOut);
-    setMessages(prev => [...prev, newCard]);
-    setInput('');
-  };
+      const userMessage = {
+        role: 'user',
+        content: input,
+      };
+
+      // Optimistic UI placeholder
+      const newCard = {
+        id: Date.now(),
+        type: 'localize',
+        original: input,
+        response: '⏳ Naghahanap ng lokal na halimbawa...',
+      };
+
+      LayoutAnimation.configureNext(LayoutAnimation.Presets.easeInEaseOut);
+      setMessages(prev => [...prev, newCard]);
+      setInput('');
+
+      try {
+        const gptResponse = await sendMessageToGPT([systemMessage, userMessage]);
+
+        const rawReply = gptResponse || '';
+        const match = rawReply.match(/\{[\s\S]*?\}/); // extract JSON from response
+
+        let localized = 'Error getting local examples :(';
+        if (match) {
+          const parsed = JSON.parse(match[0]);
+          localized = parsed.local_example || localized;
+        }
+
+        setMessages(prev =>
+          prev.map(card =>
+            card.id === newCard.id
+              ? { ...card, response: localized }
+              : card
+          )
+        );
+      } catch (err) {
+        setMessages(prev =>
+          prev.map(card =>
+            card.id === newCard.id
+              ? { ...card, response: 'Error getting response from AI.' }
+              : card
+          )
+        );
+      }
+    };
 
 
-  const handleSend = () => {
+  const handleSend = async () => {
     if (!input.trim()) return;
 
     const timestamp = Date.now();
@@ -50,17 +99,86 @@ export default function AssistScreen() {
       text: input,
     };
 
-    const assistantMsg = {
-      id: timestamp + 1,
-      type: 'chat',
-      role: 'assistant',
-      text: 'This is a placeholder response from BansAI.',
-    };
-
+    // Add user message to history
     LayoutAnimation.configureNext(LayoutAnimation.Presets.easeInEaseOut);
-    setMessages(prev => [...prev, userMsg, assistantMsg]);
+    setMessages((prev) => [...prev, userMsg]);
+
+    const chatHistory = [
+      { role: 'system', content: "You are BansAI, a helpful educational assistant for Filipino youth (no need to translate), using relatable examples to explain digital and coding concepts." },
+      ...messages
+        .filter(msg => msg.type === 'chat')
+        .map(msg => ({ role: msg.role, content: msg.text })),
+      { role: 'user', content: input },
+    ];
+
     setInput('');
+
+    try {
+      const gptResponse = await sendMessageToGPT(chatHistory);
+
+      const assistantText = gptResponse || 'No Response from AI.';
+
+      const assistantMsg = {
+        id: timestamp + 1,
+        type: 'chat',
+        role: 'assistant',
+        text: assistantText,
+      };
+
+      setMessages((prev) => [...prev, assistantMsg]);
+
+    } catch (err) {
+      console.error("GPT Error:", err);
+
+      const errorMsg = {
+        id: timestamp + 1,
+        type: 'chat',
+        role: 'assistant',
+        text: 'Error getting response from AI :(',
+      };
+
+      setMessages((prev) => [...prev, errorMsg]);
+    }
   };
+
+  const markdownStyles = {
+    body: {
+      fontSize: 14,
+    },
+    bullet_list: {
+      paddingLeft: 10,
+    },
+    list_item: {
+      flexDirection: 'row',
+      justifyContent: 'flex-start',
+    },
+    strong: {
+      fontWeight: 'bold',
+    },
+    em: {
+      fontStyle: 'italic',
+    },
+  };
+
+  const userMarkdownStyle = {
+    text: {
+      color: '#fff',
+    },
+    strong: {
+      color: '#fff',
+    },
+    em: {
+      color: '#fff',
+    },
+    paragraph: {
+      color: '#fff',
+    },
+    code_inline: {
+      color: '#fff',
+    },
+    // Add more tags if needed
+  };
+
 
 
   useEffect(() => {
@@ -114,9 +232,9 @@ export default function AssistScreen() {
                         msg.role === 'user' ? styles.userBubble : styles.assistantBubble,
                       ]}
                     >
-                      <Text style={[styles.chatText, (msg.role === 'user' ? { color: '#fff' } : { color: 'black'})]}>
+                      <Markdown style={msg.role === 'user' ? userMarkdownStyle : markdownStyles}>
                         {msg.text}
-                      </Text>
+                      </Markdown>
                     </View>
                   );
                 }
