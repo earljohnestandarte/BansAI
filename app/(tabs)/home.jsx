@@ -76,14 +76,14 @@ const ProgressTracker = ({
   rows = 3,
 }) => {
   const [containerWidth, setContainerWidth] = useState(0);
-  const dayLabelWidth = 22;
+  const dayLabelWidth = 2;
   const minCell = 16;
-  const margin = 0.25;
+  const margin = 1;
   // Calculate cell size so grid always fits inside container
-  const availableWidth = Math.max(0, containerWidth - dayLabelWidth - (cols * margin * 7));
+  const availableWidth = Math.max(0, containerWidth - dayLabelWidth - (cols * margin * 2));
   const cellWidth = cols > 0 ? Math.max(minCell, Math.floor(availableWidth / cols)) : minCell;
   const gridWidth = cellWidth * cols + cols * margin * 2;
-  const gridHeight = cellWidth * rows + rows * margin * 2;
+  const gridHeight = cellWidth * rows + rows * margin * 3;
 
   return (
     <View
@@ -98,7 +98,7 @@ const ProgressTracker = ({
         ))}
       </View>
       <View style={{ flexDirection: 'row', alignItems: 'flex-start' }}>
-        <View style={{ justifyContent: 'center', height: gridHeight, marginRight: 2, width: dayLabelWidth }}>
+        <View style={{ justifyContent: 'center', height: gridHeight, marginRight: -4, width: dayLabelWidth }}>
           {days.slice(0, rows).map((d, i) => (
             <View key={i} style={{ height: cellWidth + margin * 2, justifyContent: 'center' }}>
               <Text style={styles.trackerDay}>{d}</Text>
@@ -162,7 +162,7 @@ export default function HomeScreen() {
           module="Intro to Web Development"
           onView={() => {}}
         />
-        <View style={styles.card}>
+        <View style={styles.cardP}>
           <Text style={styles.cardTitle}>Progress Tracker</Text>
           <ProgressTracker
             data={[
@@ -173,10 +173,9 @@ export default function HomeScreen() {
             months={['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']}
             days={['Mon', 'Wed', 'Fri']}
             cols={12}
-            rows={3}
+            rows={5}
           />
         </View>
-        <View style={styles.card} />
       </ScrollView>
     </SafeAreaView>
   );
@@ -217,6 +216,17 @@ const styles = StyleSheet.create({
     backgroundColor: '#fff',
     borderRadius: 14,
     padding: 16,
+    marginBottom: 18,
+    shadowColor: '#000',
+    shadowOpacity: 0.04,
+    shadowRadius: 8,
+    elevation: 2,
+  },
+   cardP: {
+    backgroundColor: '#fff',
+    borderRadius: 14,
+    padding: 20,
+    paddingLeft: 35,
     marginBottom: 18,
     shadowColor: '#000',
     shadowOpacity: 0.04,
