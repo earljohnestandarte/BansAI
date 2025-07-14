@@ -3,11 +3,11 @@
 import Feather from '@expo/vector-icons/Feather';
 import { useRouter } from 'expo-router';
 import React from 'react';
-import { Image, Platform, StatusBar, StyleSheet, TouchableOpacity, useWindowDimensions, View } from 'react-native';
+import { Image, Platform, SafeAreaView, StatusBar, StyleSheet, TouchableOpacity, useWindowDimensions, View } from 'react-native';
 
 
 
-export default function Header({ title = 'BansAI', right = null, left = null, backgroundColor = '#fff', textColor = '#222' }) {
+export default function Header({ title = 'BansAI', right = null, left = null, backgroundColor = '#fff', textColor = '#222', onLayout }) {
   const { width } = useWindowDimensions();
   const statusBarHeight = Platform.select({
     ios: 44,
@@ -17,26 +17,32 @@ export default function Header({ title = 'BansAI', right = null, left = null, ba
   const router = useRouter();
 
   return (
-    <View style={styles.safe}>
-        <View style={[
-        styles.container,
-        {
-          width,
-          backgroundColor,
-          paddingBottom: 0,
-        },
-      ]}> 
-        <View style={styles.side}><Feather name="menu" size={24} color="black" /></View>
-        <TouchableOpacity onPress={() => router.push('/survey/survey_screen')}>
-          <Image
-            source={require('@/assets/images/BansAI Logo.png')}
-            style={{ width: 85, height: 60 }}
-            resizeMode='contain'
-          />
-        </TouchableOpacity>
-        <View style={styles.side}>{right}</View>
+    <SafeAreaView edges={['top']} style={{ backgroundColor }}>
+      <View style={styles.safe}>
+        <View
+          style={[
+            styles.container,
+            {
+              width,
+              backgroundColor,
+              paddingTop: 4,
+              paddingBottom: 4,
+            },
+          ]}
+          onLayout={onLayout}
+        >
+          <View style={styles.side}><Feather name="menu" size={24} color="black" /></View>
+          <TouchableOpacity onPress={() => router.push('/survey/survey_screen')}>
+            <Image
+              source={require('@/assets/images/BansAI Logo.png')}
+              style={{ width: 85, height: 40 }}
+              resizeMode='contain'
+            />
+          </TouchableOpacity>
+          <View style={styles.side}>{right}</View>
+        </View>
       </View>
-    </View>
+    </SafeAreaView>
   );
 }
 

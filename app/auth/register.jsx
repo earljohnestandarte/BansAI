@@ -1,7 +1,6 @@
 import { useRouter } from 'expo-router';
-import React, { useState } from 'react';
+import React from 'react';
 import { Image, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
-import LoadingRoadmap from '@/components/ui/loading_roadmap';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 const Register = () => {
